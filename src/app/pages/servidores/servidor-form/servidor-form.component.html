@@ -1,0 +1,90 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2 mat-dialog-title class="form-title">
+      <mat-icon>{{ isEdit ? 'edit' : 'person_add' }}</mat-icon>
+      {{ isEdit ? 'Editar Servidor' : 'Novo Servidor' }}
+    </h2>
+  </div>
+
+  <mat-dialog-content class="form-content">
+    <form [formGroup]="servidorForm" (ngSubmit)="onSubmit()" class="form">
+      <div class="form-row">
+        <div class="form-field">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nome Completo</mat-label>
+            <input matInput formControlName="nome" placeholder="Ex: João Silva Santos">
+            <mat-icon matSuffix>person</mat-icon>
+            <mat-error *ngIf="servidorForm.get('nome')?.hasError('required')">
+              Nome é obrigatório
+            </mat-error>
+            <mat-error *ngIf="servidorForm.get('nome')?.hasError('invalidNome')">
+              Nome deve conter apenas letras e espaços (2-100 caracteres)
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-field">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" placeholder="Ex: joao.silva@prefeitura.gov.br" type="email">
+            <mat-icon matSuffix>email</mat-icon>
+            <mat-error *ngIf="servidorForm.get('email')?.hasError('required')">
+              Email é obrigatório
+            </mat-error>
+            <mat-error *ngIf="servidorForm.get('email')?.hasError('email')">
+              Email inválido
+            </mat-error>
+            <mat-error *ngIf="servidorForm.get('email')?.hasError('invalidEmail')">
+              Email deve ter um formato válido
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Data de Nascimento</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="dataNascimento" placeholder="Selecione a data">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="servidorForm.get('dataNascimento')?.hasError('required')">
+              Data de nascimento é obrigatória
+            </mat-error>
+            <mat-error *ngIf="servidorForm.get('dataNascimento')?.hasError('idadeInvalida')">
+              Idade deve estar entre 18 e 75 anos
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-field">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Secretaria</mat-label>
+            <mat-select formControlName="secretariaId">
+              <mat-option *ngFor="let secretaria of secretarias" [value]="secretaria.id">
+                {{ secretaria.nome }} ({{ secretaria.sigla }})
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>business</mat-icon>
+            <mat-error *ngIf="servidorForm.get('secretariaId')?.hasError('required')">
+              Secretaria é obrigatória
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="form-actions">
+    <button mat-button (click)="onCancel()" [disabled]="loading" class="cancel-btn">
+      <mat-icon>close</mat-icon>
+      Cancelar
+    </button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" 
+            [disabled]="servidorForm.invalid || loading" class="submit-btn">
+      <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+      <mat-icon *ngIf="!loading">{{ isEdit ? 'save' : 'person_add' }}</mat-icon>
+      <span *ngIf="!loading">{{ isEdit ? 'Salvar Alterações' : 'Criar Servidor' }}</span>
+    </button>
+  </mat-dialog-actions>
+</div>

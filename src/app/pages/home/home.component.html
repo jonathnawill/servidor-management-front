@@ -1,0 +1,94 @@
+<div class="home-container">
+  <div class="welcome-section">
+    <div class="welcome-content">
+      <h1 class="welcome-title">
+        <mat-icon>dashboard</mat-icon>
+        Bem-vindo ao Sistema de Gestão
+      </h1>
+      <p class="welcome-subtitle">
+        Gerencie secretarias e servidores públicos municipais de forma eficiente e organizada
+      </p>
+    </div>
+  </div>
+
+  <div class="stats-section">
+    <div class="stats-grid">
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <div class="stat-icon">
+              <mat-icon>business</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3 class="stat-number">{{ totalSecretarias }}</h3>
+              <p class="stat-label">Secretarias</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <div class="stat-icon">
+              <mat-icon>people</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3 class="stat-number">{{ totalServidores }}</h3>
+              <p class="stat-label">Servidores</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <div class="stat-icon">
+              <mat-icon>trending_up</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3 class="stat-number">{{ servidoresAtivos }}</h3>
+              <p class="stat-label">Ativos</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <div class="actions-section">
+    <h2 class="section-title">Ações Rápidas</h2>
+    <div class="actions-grid">
+      <mat-card class="action-card" routerLink="/secretarias">
+        <mat-card-content>
+          <div class="action-content">
+            <div class="action-icon">
+              <mat-icon>business</mat-icon>
+            </div>
+            <div class="action-info">
+              <h3>Gerenciar Secretarias</h3>
+              <p>Crie, edite e gerencie as secretarias municipais</p>
+            </div>
+            <mat-icon class="action-arrow">arrow_forward</mat-icon>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="action-card" routerLink="/servidores">
+        <mat-card-content>
+          <div class="action-content">
+            <div class="action-icon">
+              <mat-icon>people</mat-icon>
+            </div>
+            <div class="action-info">
+              <h3>Gerenciar Servidores</h3>
+              <p>Cadastre e gerencie os servidores públicos</p>
+            </div>
+            <mat-icon class="action-arrow">arrow_forward</mat-icon>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

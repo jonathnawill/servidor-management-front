@@ -1,0 +1,18 @@
+<mat-toolbar class="header-toolbar">
+  <button mat-icon-button (click)="toggleSidebar()" class="menu-button">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <div class="breadcrumb">
+    <span *ngFor="let item of breadcrumb; let last = last" 
+          class="breadcrumb-item" 
+          [class.breadcrumb-current]="last">
+      {{ item }}
+    </span>
+  </div>
+
+  <div class="user-profile">
+    <mat-icon class="user-icon">account_circle</mat-icon>
+    <span class="user-name">{{ user.name }}</span>
+  </div>
+</mat-toolbar>

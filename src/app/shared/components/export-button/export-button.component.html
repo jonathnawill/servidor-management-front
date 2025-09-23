@@ -1,0 +1,36 @@
+<button 
+  mat-raised-button 
+  [matMenuTriggerFor]="exportMenu"
+  [disabled]="isExporting || !exportData"
+  class="export-button"
+  matTooltip="Exportar dados">
+  <mat-icon *ngIf="!isExporting">download</mat-icon>
+  <mat-icon *ngIf="isExporting" class="spinning">refresh</mat-icon>
+  <span>{{ isExporting ? 'Exportando...' : 'Exportar' }}</span>
+  <mat-icon class="dropdown-icon">arrow_drop_down</mat-icon>
+</button>
+
+<mat-menu #exportMenu="matMenu" class="export-menu">
+  <div class="menu-header">
+    <mat-icon>file_download</mat-icon>
+    <span>Escolha o formato</span>
+  </div>
+  
+  <mat-divider></mat-divider>
+  
+  <button mat-menu-item (click)="exportToCSV()" [disabled]="!exportData">
+    <mat-icon>description</mat-icon>
+    <span>Exportar para CSV</span>
+  </button>
+  
+  <button mat-menu-item (click)="exportToXLS()" [disabled]="!exportData">
+    <mat-icon>table_chart</mat-icon>
+    <span>Exportar para Excel</span>
+  </button>
+  
+  <mat-divider></mat-divider>
+  
+  <div class="menu-footer">
+    <small>Os dados serão baixados automaticamente</small>
+  </div>
+</mat-menu>
